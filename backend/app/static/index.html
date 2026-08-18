@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bewerbungs-Tracker</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>Bewerbungs-Tracker</h1>
+    <p class="sub">Bewerbungen verwalten und Stellenanzeigen gegen das eigene Profil prüfen</p>
+  </div>
+  <div class="actions">
+    <input id="search" type="search" placeholder="Suchen (Firma oder Rolle)…">
+    <button id="skillsBtn" class="btn">Skill-Profil</button>
+    <button id="addBtn" class="btn primary">+ Bewerbung</button>
+  </div>
+</header>
+
+<main>
+  <section class="board" id="board"></section>
+</main>
+
+<!-- Bewerbung anlegen/bearbeiten -->
+<div id="formModal" class="modal hidden">
+  <form id="appForm" class="modal-box wide">
+    <h3 id="formTitle">Bewerbung hinzufügen</h3>
+    <input type="hidden" id="appId">
+    <div class="grid-2">
+      <label>Firma<input id="company_name" required maxlength="120" list="companyList" placeholder="z.B. Swisscom"></label>
+      <datalist id="companyList"></datalist>
+      <label>Rolle<input id="role" required maxlength="150" placeholder="z.B. Praktikum Applikationsentwicklung"></label>
+    </div>
+    <label>Link zur Stelle<input id="url" type="url" maxlength="500" placeholder="https://…"></label>
+    <div class="grid-3">
+      <label>Status
+        <select id="status">
+          <option value="entwurf">Entwurf</option>
+          <option value="beworben">Beworben</option>
+          <option value="gespraech">Gespräch</option>
+          <option value="angebot">Angebot</option>
+          <option value="absage">Absage</option>
+          <option value="zurueckgezogen">Zurückgezogen</option>
+        </select>
+      </label>
+      <label>Beworben am<input id="applied_on" type="date"></label>
+      <label>Deadline<input id="deadline" type="date"></label>
+    </div>
+    <label>Stellenanzeige (Text einfügen)
+      <textarea id="job_description" rows="7" placeholder="Text der Stellenanzeige hier einfügen – daraus wird der Skill-Abgleich berechnet."></textarea>
+    </label>
+    <label>Notizen<textarea id="notes" rows="3" placeholder="Ansprechperson, Gesprächsnotizen…"></textarea></label>
+    <p id="formError" class="error hidden"></p>
+    <div class="modal-actions">
+      <button type="button" id="formCancel" class="btn">Abbrechen</button>
+      <button type="submit" class="btn primary">Speichern</button>
+    </div>
+  </form>
+</div>
+
+<!-- Detailansicht -->
+<div id="detailModal" class="modal hidden">
+  <div class="modal-box wide">
+    <div class="detail-head">
+      <div>
+        <h3 id="detailRole"></h3>
+        <p id="detailCompany" class="sub"></p>
+      </div>
+      <button id="detailClose" class="btn">Schliessen</button>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-tab="match">Skill-Abgleich</button>
+      <button class="tab" data-tab="timeline">Verlauf</button>
+      <button class="tab" data-tab="info">Details</button>
+    </div>
+    <div id="tab-match" class="tab-panel"></div>
+    <div id="tab-timeline" class="tab-panel hidden"></div>
+    <div id="tab-info" class="tab-panel hidden"></div>
+    <div class="modal-actions">
+      <button id="detailDelete" class="btn danger">Löschen</button>
+      <button id="detailEdit" class="btn primary">Bearbeiten</button>
+    </div>
+  </div>
+</div>
+
+<!-- Skill-Profil -->
+<div id="skillModal" class="modal hidden">
+  <div class="modal-box">
+    <div class="detail-head">
+      <h3>Mein Skill-Profil</h3>
+      <button id="skillClose" class="btn">Schliessen</button>
+    </div>
+    <p class="sub">Gegen diese Skills werden Stellenanzeigen geprüft.</p>
+    <div id="skillList" class="chips"></div>
+    <form id="skillForm" class="skill-form">
+      <input id="skillName" placeholder="Skill, z.B. Python" required maxlength="80">
+      <input id="skillCategory" placeholder="Kategorie (optional)" maxlength="60">
+      <button type="submit" class="btn primary">+</button>
+    </form>
+    <p id="skillError" class="error hidden"></p>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
