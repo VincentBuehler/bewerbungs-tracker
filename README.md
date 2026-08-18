@@ -8,6 +8,13 @@ Entstanden aus dem eigenen Bewerbungsprozess – verteilt über Notizen, E-Mails
 PDFs verliert man schnell den Überblick, und man merkt erst im Gespräch, welche
 Anforderung man übersehen hat.
 
+![Kanban-Board mit fünf Statusspalten und Deadline-Warnungen](docs/kanban-board.png)
+
+Der Skill-Abgleich zeigt pro Bewerbung, welche geforderten Technologien abgedeckt sind
+und welche fehlen:
+
+![Skill-Abgleich mit Match-Score, abgedeckten und fehlenden Technologien](docs/skill-abgleich.png)
+
 ## Features
 
 - **Kanban-Board** mit Drag & Drop über fünf Statusspalten
